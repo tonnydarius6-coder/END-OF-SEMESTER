@@ -28,6 +28,29 @@ document.querySelectorAll(".faq-question").forEach((button) => {
 const contactForm = document.getElementById("contactForm");
 const formFeedback = document.getElementById("formFeedback");
 
+const profilePhoto = document.querySelector(".profile-photo");
+
+if (profilePhoto) {
+  const firstSrc = profilePhoto.getAttribute("src");
+  const firstAlt = profilePhoto.getAttribute("alt");
+  const alternateSrc = profilePhoto.dataset.alternateSrc;
+  const alternateAlt = profilePhoto.dataset.alternateAlt;
+  const photos = [
+    { src: firstSrc, alt: firstAlt },
+    { src: alternateSrc, alt: alternateAlt },
+  ];
+  let photoIndex = 0;
+
+  document.querySelectorAll(".profile-photo-control").forEach((button) => {
+    button.addEventListener("click", () => {
+      const direction = button.dataset.photoDirection === "next" ? 1 : -1;
+      photoIndex = (photoIndex + direction + photos.length) % photos.length;
+      profilePhoto.setAttribute("src", photos[photoIndex].src);
+      profilePhoto.setAttribute("alt", photos[photoIndex].alt);
+    });
+  });
+}
+
 if (contactForm && formFeedback) {
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -79,7 +102,9 @@ if (contactForm && formFeedback) {
   });
 }
 
-const thankYouSection = document.querySelector(".thank-you");
+const thankYouSection = document.body.dataset.lastPage === "true"
+  ? document.querySelector(".thank-you")
+  : null;
 
 if (thankYouSection && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   let applauseHasPlayed = false;
